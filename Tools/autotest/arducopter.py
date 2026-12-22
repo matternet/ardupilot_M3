@@ -16859,6 +16859,15 @@ return update, 1000
             "SMART_RTL_EnterLeave": "Causes a panic",
             "SMART_RTL_Repeat": "Currently fails due to issue with loop detection",
             "RTLStoppingDistanceSpeed": "Currently fails due to vehicle going off-course",
+            # The "on GitHub runners" entries are skipped because of the CI
+            # runners. CI will not catch regressions in them, so run them
+            # locally, by name, when changing:
+            #   ATTITUDE_FAST: logging or its rates
+            #   DynamicNotches, GyroFFTContinuousAveraging: gyro filters,
+            #     notches or FFT
+            "ATTITUDE_FAST": "Flapping on GitHub runners",
+            "DynamicNotches": "Flapping on GitHub runners",
+            "GyroFFTContinuousAveraging": "Flapping on GitHub runners",
         }
 
 
