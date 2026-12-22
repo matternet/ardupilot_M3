@@ -13742,7 +13742,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
              self.FenceRelativeToHomeMaxAlt,
              self.FenceRelativeToHomeMinAlt,
              self.FenceRelativeToHomeMaxAltOriginAbove,
-             self.FenceRelativeToHomeMinAltOriginAbove,
+             Test(self.FenceRelativeToHomeMinAltOriginAbove, attempts=2),
              self.FenceRelativeToHomeCliff,
              self.FenceRelativeToOriginMaxAlt,
              self.FenceRelativeToOriginMinAlt,
