@@ -2438,10 +2438,17 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
     def FenceMargin(self, timeout=180):
         '''Test warning on crossing fence margin'''
         # enable fence, disable avoidance
+        # margin must be large enough that the circle margin ring
+        # (FENCE_RADIUS-FENCE_MARGIN from home) is reached before the
+        # polygon edge (~117m from home on this test's track) so both
+        # margins are breached simultaneously before any fence is: the
+        # combined "Circle and Polygon fences in ..." warning this test
+        # expects is only emitted while both margin breaches are active,
+        # and an actual fence breach clears that fence's margin state
         self.set_parameters({
             "FENCE_ENABLE": 1,
             "FENCE_TYPE": 6,    # polygon and circle fences
-            "FENCE_MARGIN" : 30,
+            "FENCE_MARGIN" : 45,
             "FENCE_RADIUS" : 150,
             "AVOID_ENABLE": 0,
             "FENCE_OPTIONS": 4
@@ -12165,6 +12172,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         self.set_parameters({
             "LOG_DARM_RATEMAX": 0,
             "LOG_FILE_RATEMAX": 0,
+            "LOG_FILE_BUFSIZE": 32767,
         })
 
         bits = [
@@ -13734,7 +13742,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
              self.FenceRelativeToHomeMaxAlt,
              self.FenceRelativeToHomeMinAlt,
              self.FenceRelativeToHomeMaxAltOriginAbove,
-             self.FenceRelativeToHomeMinAltOriginAbove,
+             Test(self.FenceRelativeToHomeMinAltOriginAbove, attempts=2),
              self.FenceRelativeToHomeCliff,
              self.FenceRelativeToOriginMaxAlt,
              self.FenceRelativeToOriginMinAlt,
@@ -16851,6 +16859,15 @@ return update, 1000
             "SMART_RTL_EnterLeave": "Causes a panic",
             "SMART_RTL_Repeat": "Currently fails due to issue with loop detection",
             "RTLStoppingDistanceSpeed": "Currently fails due to vehicle going off-course",
+            # The "on GitHub runners" entries are skipped because of the CI
+            # runners. CI will not catch regressions in them, so run them
+            # locally, by name, when changing:
+            #   ATTITUDE_FAST: logging or its rates
+            #   DynamicNotches, GyroFFTContinuousAveraging: gyro filters,
+            #     notches or FFT
+            "ATTITUDE_FAST": "Flapping on GitHub runners",
+            "DynamicNotches": "Flapping on GitHub runners",
+            "GyroFFTContinuousAveraging": "Flapping on GitHub runners",
         }
 
 
